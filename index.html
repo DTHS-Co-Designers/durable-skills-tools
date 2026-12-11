@@ -3,204 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Durable Skills Tools, designed by students</title>
+<title>Durable skills tools, made by students</title>
 <meta name="description" content="Tools and activities designed by high school sophomores to help teenagers practice durable skills. All are in early testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FBF9F4; --tint:#F1EDE3; --line:#D9D2C2; --ink:#1B2A41; --muted:#475266;
-  --accent:#B5501B; --teal:#1F6F78;
-  --c-self:#8A4B9B; --c-others:#1F6F78; --c-thinking:#B5501B; --c-exec:#2F5D9E;
-}
+:root{--ink:#111;--muted:#555;--line:#DEDEDE;--soft:#F1F1EE;--c0:#C4B5FF;--c1:#FF9C82;--c2:#7BE3B3;--c3:#8CCBFF}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;font-size:16px;line-height:1.5}
-a{color:var(--teal)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header.hero{background:var(--ink);color:var(--paper);padding:56px 0 48px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F2B880;margin:0 0 12px}
-h1{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px;max-width:18ch}
-.hero p.lede{font-size:18px;color:#D5DEEA;max-width:62ch;margin:0}
-.notice{background:var(--tint);border-bottom:1px solid var(--line)}
-.notice p{margin:0;padding:14px 0;font-size:15px;color:var(--muted)}
-.notice b{color:var(--ink)}
-.controls{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:16px 0}
-.controls .row{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:12px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
-input[type=search],select{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;text-transform:none;letter-spacing:0;font-weight:400}
-input[type=search]:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid #F2B880;outline-offset:2px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}
-.meta label{display:flex;gap:8px;align-items:center;cursor:pointer}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}
-main{padding:28px 0 72px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;border-top:6px solid var(--cc);text-align:left;font:inherit;color:inherit;width:100%;height:100%;transition:transform .12s ease, box-shadow .12s ease}
-.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,42,65,.10)}
-.cluster{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cc);margin:0}
-.card h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:22px;line-height:1.2;margin:0}
-.card p.desc{margin:0;color:var(--muted);font-size:15px;flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
-.chip{font-size:12.5px;background:var(--tint);border-radius:999px;padding:3px 10px;color:var(--ink)}
-.chip.skill{background:var(--ink);color:var(--paper)}
-.chip.dev{background:#fff;border:1px dashed var(--muted);color:var(--muted)}
-.card .more{font-size:14px;font-weight:600;color:var(--teal);margin-top:4px}
-.empty{padding:48px 0;text-align:center;color:var(--muted)}
-dialog{border:0;border-radius:20px;padding:0;max-width:720px;width:calc(100% - 32px);color:var(--ink);background:var(--paper);box-shadow:0 24px 64px rgba(27,42,65,.35)}
-dialog::backdrop{background:rgba(27,42,65,.55)}
-.d-head{padding:28px 32px 20px;border-top:8px solid var(--cc);border-radius:20px 20px 0 0;position:relative}
-.d-head h2{font-family:"Space Grotesk",Inter,sans-serif;font-size:32px;line-height:1.12;margin:6px 48px 12px 0}
-.close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
-.d-body{padding:0 32px 32px}
-.d-body section{border-top:1px solid var(--line);padding:16px 0}
-.d-body h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
-.d-body p{margin:0;font-size:16px}
-.d-body p.soon{color:var(--muted);font-style:italic}
-.cta{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px}
-.cta:hover{background:#2a3d5c}
-.share{margin-left:12px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
-footer p{margin:0 0 6px;max-width:80ch}
-@media (max-width:860px){.controls{position:static}.controls .row{grid-template-columns:1fr 1fr}.controls .row label:first-child{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--ink)}
+.d{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 5%;box-sizing:content-box}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:28px 0;font-size:15px}
+.top b,.top a{font-weight:600;text-decoration:none}
+.muted{color:var(--muted)}
+.hero{padding:56px 0 64px}
+h1{margin:0;font-size:clamp(2.75rem,7.4vw,6.5rem);line-height:1.02;letter-spacing:-.035em;max-width:13ch}
+.intro{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:48px}
+.intro p{margin:0}
+.intro .a{flex:1 1 420px;max-width:560px;font-size:21px;line-height:1.45}
+.intro .b{flex:1 1 320px;max-width:420px;color:var(--muted)}
+h2.d{margin:0 0 20px;font-size:28px}
+.tiles{display:flex;flex-wrap:wrap;gap:20px}
+.tile{flex:1 1 230px;min-height:190px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:inherit;color:var(--ink);cursor:pointer;border:0;background:var(--c);transition:transform .15s ease}
+.tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 5px var(--ink)}
+.tile .d{font-size:25px;line-height:1.1}
+.tile span:last-child{font-size:15px}
+.s0{border-radius:999px}.s1{border-radius:999px 999px 32px 32px}.s2{border-radius:120px 32px 120px 32px}.s3{border-radius:32px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin-top:40px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.bar p{margin:0;font-size:28px}
+.bar div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.bar label{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.pill{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)}
+button.pill{font-weight:600;cursor:pointer}
+input.pill{width:210px}
+input::placeholder{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0}
+th,td{text-align:left;padding:15px 16px 15px 0;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-weight:500;font-size:13px;color:var(--muted);padding:14px 16px 10px 0;border-bottom:1px solid var(--ink)}
+th:last-child,td:last-child{text-align:right;padding-right:8px;white-space:nowrap}
+tbody th{padding:0 16px 0 8px}
+tbody th a{display:flex;align-items:center;gap:16px;padding:15px 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:24px;line-height:1.15;letter-spacing:-.015em;text-decoration:none}
+tbody tr:hover th,tbody tr:hover td{background:var(--c)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.mark{flex:0 0 22px;width:22px;height:22px;background:var(--c)}
+.m0{border-radius:999px}.m1{border-radius:999px 999px 4px 4px}.m2{border-radius:13px 3px 13px 3px}.m3{border-radius:5px}
+.open{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.soon{color:var(--muted);font-size:15px}
+.empty{margin:0;padding:40px 0;font-size:18px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 48px;margin:88px 0 56px;padding:32px 36px;background:var(--soft);border-radius:28px;font-size:15px}
+.foot p{margin:0;max-width:620px}
+.panel{position:relative;overflow:hidden;padding:64px 6% 60px;background:var(--c);border-radius:40px}
+.panel i{position:absolute;right:-70px;top:-70px;width:300px;height:300px;background:var(--c2nd);border-radius:56px;transform:rotate(14deg)}
+.panel>div{position:relative}
+.kicker{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-weight:500}
+.kicker .mark{background:var(--ink);flex-basis:20px;width:20px;height:20px}
+.panel h1{font-size:clamp(3rem,10vw,8.5rem);line-height:.95;letter-spacing:-.04em;max-width:none}
+.panel .lead{margin:32px 0 0;max-width:700px;font-size:24px;line-height:1.4}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:var(--ink);color:#fff;font-size:18px;font-weight:600;text-decoration:none;border-radius:999px}
+.linkbtn{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--ink);min-height:44px}
+.rows{margin-top:24px}
+.row{display:flex;flex-wrap:wrap;gap:8px 48px;padding:36px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h2{margin:0;flex:0 0 220px;font-size:20px;line-height:1.7;letter-spacing:-.01em}
+.row p{margin:0;flex:1 1 420px;max-width:780px;font-size:19px}
+.row p.job{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:28px;line-height:1.25;letter-spacing:-.015em}
+.row p.tbd{color:var(--muted)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (max-width:600px){.tile{flex:1 1 140px;min-height:130px;padding:16px}.tile .d{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Design Tech High School · Sophomore co-design project</p>
-    <h1>Durable skills tools, designed by students</h1>
-    <p class="lede">High school sophomores interviewed younger students about real struggles, picked one durable skill, and built a tool or activity to help teenagers practice it. Browse them by skill, by type, or by how many people it takes.</p>
-  </div>
-</header>
-<div class="notice"><div class="wrap"><p><b>Everything here is in early testing.</b> Each tool has been tried with a small number of students at one school. Treat the testing notes as first evidence, not proof.</p></div></div>
+<div class="wrap">
 
-<div class="controls">
-  <div class="wrap">
-    <div class="row">
-      <label class="f">Search<input type="search" id="q" placeholder="Name, skill or keyword" autocomplete="off"></label>
-      <label class="f">Skill cluster<select id="f-cluster"><option value="">All clusters</option></select></label>
-      <label class="f">Durable skill<select id="f-skill"><option value="">All skills</option></select></label>
-      <label class="f">Type<select id="f-type"><option value="">All types</option></select></label>
-      <label class="f">Group size<select id="f-modality"><option value="">Any group size</option></select></label>
-    </div>
-    <div class="meta">
-      <span id="count" aria-live="polite"></span>
-      <span><label><input type="checkbox" id="f-link"> Only show tools you can open now</label> &nbsp; <button class="linkbtn" id="reset" type="button">Clear filters</button></span>
-    </div>
-  </div>
+<div id="home">
+<header class="top"><b>Design Tech High School</b><span class="muted">Sophomore co-design project, 2026</span></header>
+<section class="hero">
+<h1 class="d">Tools for durable skills, made by students.</h1>
+<div class="intro">
+<p class="a">Sophomores asked younger students what they struggle with, picked one durable skill, and built something to help teenagers practice it.</p>
+<p class="b">Everything here is in early testing. Each tool has been tried with a few students at one school, so treat the testing notes as a first look.</p>
+</div>
+</section>
+<main>
+<h2 class="d">Pick a skill cluster</h2>
+<div class="tiles" id="tiles"></div>
+<div class="bar">
+<p class="d" id="heading" aria-live="polite"></p>
+<div>
+<button class="pill" id="all" type="button" hidden>Show all</button>
+<label>Search <input class="pill" id="q" type="search" placeholder="Name or skill" autocomplete="off"></label>
+</div>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col" style="width:42%">Tool</th><th scope="col" style="width:19%">Durable skill</th><th scope="col" style="width:16%">Type</th><th scope="col" style="width:12%">Group size</th><th scope="col" style="width:11%">Link</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="empty" id="empty" hidden>Nothing matches that search.</p>
+</main>
+<footer class="foot">
+<p>Skills and clusters follow the PK-16 Durable Skills guide. These tools were made by students as classwork; some are hosted on free services and may change or go offline.</p>
+<p><b>Design Tech High School</b></p>
+</footer>
 </div>
 
-<main class="wrap">
-  <ul class="grid" id="grid"></ul>
-  <p class="empty" id="empty" hidden>No tools match those filters.</p>
+<div id="detail" hidden>
+<header class="top"><a href="#">← All tools</a><span class="muted">Design Tech High School</span></header>
+<main>
+<section class="panel" id="panel">
+<i aria-hidden="true"></i>
+<div>
+<p class="kicker"><span class="mark" id="p-mark" aria-hidden="true"></span><span id="p-kicker"></span></p>
+<h1 class="d" id="p-name" tabindex="-1"></h1>
+<p class="lead" id="p-desc"></p>
+<div class="act" id="p-act"></div>
+</div>
+</section>
+<section class="rows">
+<div class="row"><h2 class="d">The job to be done</h2><p id="p-job"></p></div>
+<div class="row"><h2 class="d">How to use it</h2><p id="p-how"></p></div>
+<div class="row"><h2 class="d">Testing so far</h2><p id="p-test"></p></div>
+</section>
 </main>
+<footer class="foot">
+<p>In early testing: tried with a few students at one school.</p>
+<p><a href="#"><b>Back to all tools</b></a></p>
+</footer>
+</div>
 
-<footer><div class="wrap">
-  <p>Skills and clusters follow the PK-16 Durable Skills guide: Self &amp; Identity, Working with Others, Thinking and Problem Solving, and Execution and Adaptation.</p>
-  <p>These tools were made by students as classwork. Some are hosted on free services and may change or go offline.</p>
-</div></footer>
-
-<dialog id="dlg" aria-labelledby="d-title">
-  <div class="d-head" id="d-head">
-    <button class="close" id="d-close" type="button" aria-label="Close">×</button>
-    <p class="cluster" id="d-cluster"></p>
-    <h2 id="d-title"></h2>
-    <ul class="chips" id="d-chips"></ul>
-  </div>
-  <div class="d-body">
-    <section><h3>The job to be done</h3><p id="d-job"></p></section>
-    <section><h3>What it is</h3><p id="d-desc"></p></section>
-    <section><h3>How to use it</h3><p id="d-how"></p></section>
-    <section><h3>Testing so far</h3><p id="d-test"></p></section>
-    <section id="d-linkwrap"></section>
-  </div>
-</dialog>
-
+</div>
 <script>
-const COLORS={"Self & Identity":"var(--c-self)","Working with Others":"var(--c-others)","Thinking and Problem Solving":"var(--c-thinking)","Execution and Adaptation":"var(--c-exec)"};
-const MODALITY={"Alone":"Alone","Pair":"With a partner","Small group":"In a small group","Whole class":"With a whole class","Whole school":"Across a whole school"};
+const CL=["Self & Identity","Working with Others","Thinking and Problem Solving","Execution and Adaptation"];
+const GROUP={"Alone":"Alone","Pair":"Pair","Small group":"Small group","Whole class":"Whole class","Whole school":"Whole school"};
+const DONE={"Alone":"Done alone","Pair":"Done with a partner","Small group":"Done in a small group","Whole class":"Done with a whole class","Whole school":"Runs across a whole school"};
 const $=id=>document.getElementById(id);
-let ALL=[];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const nice=c=>c.replace(" and "," & ");
+let ALL=[],cluster=-1;
 
-function chips(p){
-  const out=[];
-  if(p.skill)out.push(["chip skill",p.skill]);
-  if(p.type)out.push(["chip",p.type]);
-  if(p.modality)out.push(["chip",MODALITY[p.modality]||p.modality]);
-  out.push([p.stage==="In development"?"chip dev":"chip",p.stage]);
-  return out;
-}
-function fillSelect(id,values,labeler){
-  const s=$(id);
-  values.forEach(v=>{const o=el("option",null,labeler?labeler(v):v);o.value=v;s.appendChild(o)});
-}
-function matches(p){
+function shown(){
   const q=$("q").value.trim().toLowerCase();
-  if(q && !(p.name+" "+p.skill+" "+p.cluster+" "+p.type+" "+p.description+" "+p.job).toLowerCase().includes(q))return false;
-  if($("f-cluster").value && p.cluster!==$("f-cluster").value)return false;
-  if($("f-skill").value && p.skill!==$("f-skill").value)return false;
-  if($("f-type").value && p.type!==$("f-type").value)return false;
-  if($("f-modality").value && p.modality!==$("f-modality").value)return false;
-  if($("f-link").checked && !p.link)return false;
-  return true;
+  return ALL.filter(p=>(cluster<0||p.ci===cluster)&&(!q||(p.name+" "+p.skill+" "+p.type).toLowerCase().includes(q)));
 }
-function render(){
-  const grid=$("grid");grid.textContent="";
-  const list=ALL.filter(matches);
-  list.forEach(p=>{
-    const li=el("li");
-    const b=el("button","card");b.type="button";b.style.setProperty("--cc",COLORS[p.cluster]||"var(--ink)");
-    b.appendChild(el("p","cluster",p.cluster));
-    b.appendChild(el("h2",null,p.name));
-    b.appendChild(el("p","desc",p.description||"Description coming soon."));
-    const ul=el("ul","chips");chips(p).forEach(([c,t])=>ul.appendChild(el("li",c,t)));b.appendChild(ul);
-    b.appendChild(el("span","more",p.link?"Details and link →":"Details →"));
-    b.addEventListener("click",()=>open(p,true));
-    li.appendChild(b);grid.appendChild(li);
+function drawTiles(){
+  const box=$("tiles");box.textContent="";
+  CL.forEach((c,i)=>{
+    const b=el("button","tile s"+i);b.type="button";b.style.setProperty("--c","var(--c"+i+")");
+    b.setAttribute("aria-pressed",cluster===i?"true":"false");
+    b.appendChild(el("span","d",nice(c)));
+    b.appendChild(el("span",null,ALL.filter(p=>p.ci===i).length+" tools"));
+    b.addEventListener("click",()=>{cluster=cluster===i?-1:i;draw()});
+    box.appendChild(b);
   });
-  $("count").textContent=list.length===ALL.length?`${ALL.length} tools`:`${list.length} of ${ALL.length} tools`;
+}
+function drawRows(){
+  const list=shown(),body=$("rows");body.textContent="";
+  list.forEach(p=>{
+    const tr=el("tr");tr.style.setProperty("--c","var(--c"+p.ci+")");
+    const th=el("th");th.scope="row";
+    const a=el("a");a.href="#"+p.id;
+    const m=el("span","mark m"+p.ci);m.setAttribute("aria-hidden","true");
+    a.appendChild(m);a.appendChild(document.createTextNode(p.name));th.appendChild(a);tr.appendChild(th);
+    tr.appendChild(el("td",null,p.skill||"—"));
+    tr.appendChild(el("td","muted",p.type||"—"));
+    tr.appendChild(el("td","muted",GROUP[p.modality]||"—"));
+    const td=el("td");
+    if(p.link){const o=el("a","open","Open →");o.href=p.link;o.target="_blank";o.rel="noopener";o.setAttribute("aria-label","Open "+p.name);td.appendChild(o)}
+    else td.appendChild(el("span","soon","Coming soon"));
+    tr.appendChild(td);body.appendChild(tr);
+  });
+  const filtered=cluster>=0||$("q").value.trim()!=="";
+  $("heading").textContent=(cluster>=0?nice(CL[cluster]):"All tools")+" ("+list.length+")";
+  $("all").hidden=!filtered;$("all").textContent="Show all "+ALL.length;
   $("empty").hidden=list.length>0;
 }
-function setText(id,text,fallback){const n=$(id);n.textContent=text||fallback;n.className=text?"":"soon"}
-function open(p,push){
-  $("d-head").style.setProperty("--cc",COLORS[p.cluster]||"var(--ink)");
-  $("d-cluster").textContent=p.cluster;$("d-cluster").style.setProperty("--cc",COLORS[p.cluster]||"var(--ink)");
-  $("d-title").textContent=p.name;
-  const ul=$("d-chips");ul.textContent="";chips(p).forEach(([c,t])=>ul.appendChild(el("li",c,t)));
-  setText("d-job",p.job,"The team's job statement is coming soon.");
-  setText("d-desc",p.description,"Description coming soon.");
-  setText("d-how",p.howTo,"A how-to guide is coming soon.");
-  setText("d-test",p.testing,"Early testing notes are coming soon.");
-  const w=$("d-linkwrap");w.textContent="";
-  if(p.link){const a=el("a","cta","Open "+p.name);a.href=p.link;a.target="_blank";a.rel="noopener";w.appendChild(a)}
-  else{w.appendChild(el("p","soon",p.type==="Hands-on activity"?"This is a hands-on activity. A printable guide is coming soon.":"A public link is coming soon."))}
-  const s=el("button","linkbtn share","Copy link to this page");s.type="button";
-  s.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+"#"+p.id);s.textContent="Copied"}catch(e){s.textContent=location.origin+location.pathname+"#"+p.id}});
-  w.appendChild(s);
-  if(push)history.replaceState(null,"","#"+p.id);
-  if(!$("dlg").open)$("dlg").showModal();
+function draw(){drawTiles();drawRows()}
+function setText(id,text,fallback){const n=$(id);n.textContent=text||fallback;n.classList.toggle("tbd",!text)}
+function route(){
+  const p=ALL.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));
+  $("home").hidden=!!p;$("detail").hidden=!p;
+  if(!p){document.title="Durable skills tools, made by students";return}
+  document.title=p.name+" · Durable skills tools";
+  const panel=$("panel");panel.style.setProperty("--c","var(--c"+p.ci+")");panel.style.setProperty("--c2nd","var(--c"+((p.ci+1)%4)+")");
+  $("p-mark").className="mark m"+p.ci;
+  $("p-kicker").textContent=nice(p.cluster)+(p.skill?" · "+p.skill:"");
+  $("p-name").textContent=p.name;
+  $("p-desc").textContent=p.description||"Description coming soon.";
+  const act=$("p-act");act.textContent="";
+  if(p.link){const a=el("a","cta","Open "+p.name+" →");a.href=p.link;a.target="_blank";a.rel="noopener";act.appendChild(a)}
+  const bits=[p.type,DONE[p.modality]||"",p.stage].filter(Boolean);
+  act.appendChild(el("span",null,bits.join(" · ")+(p.link?"":p.type==="Hands-on activity"?" · Printable guide coming soon":" · Link coming soon")));
+  const copy=el("button","linkbtn","Copy link to this page");copy.type="button";
+  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent="Copied"}catch(e){copy.textContent=location.href}});
+  act.appendChild(copy);
+  setText("p-job",p.job,"The team's job statement is coming soon.");$("p-job").classList.toggle("job",!!p.job);
+  setText("p-how",p.howTo,"A how-to guide is coming soon.");
+  setText("p-test",p.testing,"Early testing notes are coming soon.");
+  window.scrollTo(0,0);$("p-name").focus({preventScroll:true});
 }
-function closeDlg(){if($("dlg").open)$("dlg").close()}
-$("dlg").addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
-$("d-close").addEventListener("click",closeDlg);
-$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))closeDlg()});
-["q","f-cluster","f-skill","f-type","f-modality","f-link"].forEach(id=>$(id).addEventListener("input",render));
-$("reset").addEventListener("click",()=>{["q","f-cluster","f-skill","f-type","f-modality"].forEach(id=>$(id).value="");$("f-link").checked=false;render()});
-function fromHash(){const id=location.hash.slice(1);const p=ALL.find(x=>x.id===id);if(p)open(p,false)}
-window.addEventListener("hashchange",fromHash);
-
+$("q").addEventListener("input",drawRows);
+$("all").addEventListener("click",()=>{cluster=-1;$("q").value="";draw()});
+window.addEventListener("hashchange",route);
 fetch("projects.json").then(r=>r.json()).then(data=>{
-  ALL=data.map(p=>Object.assign({skill:"",type:"",modality:"",description:"",job:"",howTo:"",testing:"",link:"",stage:"Early testing"},p));
-  const uniq=k=>[...new Set(ALL.map(p=>p[k]).filter(Boolean))].sort();
-  fillSelect("f-cluster",uniq("cluster"));
-  fillSelect("f-skill",uniq("skill"));
-  fillSelect("f-type",uniq("type"));
-  fillSelect("f-modality",["Alone","Pair","Small group","Whole class","Whole school"].filter(m=>ALL.some(p=>p.modality===m)),m=>MODALITY[m]);
-  render();fromHash();
-}).catch(()=>{$("count").textContent="The project list could not be loaded."});
+  ALL=data.map(p=>Object.assign({skill:"",type:"",modality:"",description:"",job:"",howTo:"",testing:"",link:"",stage:"Early testing"},p,{ci:Math.max(0,CL.indexOf(p.cluster))}));
+  draw();route();
+}).catch(()=>{$("heading").textContent="The project list could not be loaded."});
 </script>
 </body>
 </html>
