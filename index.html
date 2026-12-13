@@ -212,10 +212,34 @@ function route(){
 $("q").addEventListener("input",drawRows);
 $("all").addEventListener("click",()=>{cluster=-1;$("q").value="";draw()});
 window.addEventListener("hashchange",route);
-fetch("projects.json").then(r=>r.json()).then(data=>{
-  ALL=data.map(p=>Object.assign({skill:"",type:"",modality:"",description:"",job:"",howTo:"",testing:"",link:"",stage:"Early testing"},p,{ci:Math.max(0,CL.indexOf(p.cluster))}));
+const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRwr_q7uSJ4Sb4GM-nr50qj-lUHnaaAt31Pt9PRabGV8yTpM_4lKEyCIHpgqel7y1YbW16e_EYtM3Yu/pub?gid=1819025165&single=true&output=csv";
+const FIELDS=["id","name","cluster","skill","type","modality","description","job","howTo","testing","link","stage"];
+function parseCSV(text){
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(quoted){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=ch}
+    else if(ch==='"')quoted=true;
+    else if(ch===","){row.push(cell);cell=""}
+    else if(ch==="\n"){row.push(cell);rows.push(row);row=[];cell=""}
+    else if(ch!=="\r")cell+=ch;
+  }
+  if(cell!==""||row.length){row.push(cell);rows.push(row)}
+  return rows;
+}
+function fromSheet(text){
+  const list=parseCSV(text).slice(1).map(r=>{const p={};FIELDS.forEach((k,i)=>{p[k]=(r[i]||"").trim()});return p}).filter(p=>/^[a-z0-9][a-z0-9-]*$/.test(p.id)&&p.name);
+  if(list.length<5)throw new Error("sheet looks empty");
+  return list;
+}
+function start(data){
+  ALL=data.map(p=>Object.assign({skill:"",type:"",modality:"",description:"",job:"",howTo:"",testing:"",link:"",stage:""},p)).map(p=>Object.assign(p,{ci:Math.max(0,CL.indexOf(p.cluster)),stage:p.stage||"Early testing",link:/^https?:\/\//i.test(p.link)?p.link:""}));
+  ALL.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
   draw();route();
-}).catch(()=>{$("heading").textContent="The project list could not be loaded."});
+}
+fetch(SHEET).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>start(fromSheet(t)))
+.catch(()=>fetch("projects.json").then(r=>r.json()).then(start))
+.catch(()=>{$("heading").textContent="The project list could not be loaded."});
 </script>
 </body>
 </html>
